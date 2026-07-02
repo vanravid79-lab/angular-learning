@@ -1,0 +1,22 @@
+<div class="error-container">
+    <div class="error-content">
+        <h1 class="error-code">404</h1>
+        <div class="error-divider"></div>
+        <h2 class="error-title">Page Not Found<span>.</span></h2>
+        <p class="error-message">
+            Oops! The page you are looking for doesn't exist or has been moved.
+            Let's get you back on track.
+        </p>
+
+        <div class="error-actions">
+            <button (click)="goHome()" class="btn-primary">
+                <lucide-icon [img]="homeIcon" size="18"></lucide-icon>
+                Back to Home
+            </button>
+
+            <a routerLink="/products" class="btn-secondary">
+                View Products
+            </a>
+        </div>
+    </div>
+</div>

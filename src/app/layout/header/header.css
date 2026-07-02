@@ -1,0 +1,365 @@
+.main-header {
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Logo Style */
+.logo a {
+  font-size: 24px;
+  font-weight: 800;
+  color: #333;
+  text-decoration: none;
+}
+.logo span {
+  color: #ff4757;
+}
+
+/* Nav Links */
+.nav-menu ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #ff4757;
+}
+
+/* Search and Icons */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  display: flex;
+  background: #f1f2f6;
+  border-radius: 20px;
+  padding: 5px 15px;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 5px;
+}
+
+.icon-btn {
+  text-decoration: none;
+  font-size: 20px;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #ff4757;
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Specific Login Button Styling */
+.icon-btn.login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Space between the icon and the text "Login" */
+  font-size: 16px; /* Slightly smaller text for balance */
+  font-weight: 600;
+  color: #333;
+  padding: 5px 12px;
+  border: 1.5px solid #eee; /* Light border to make it look clickable */
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for Login button */
+.icon-btn.login:hover {
+  background: #ff4757;
+  color: #ffffff;
+  border-color: #ff4757;
+}
+
+/* Ensuring all icons in the container align vertically */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Styling the Login Icon specifically (using an emoji or icon class) */
+.login-icon {
+  font-size: 18px;
+}
+
+/* Parent List Item */
+.dropdown {
+  position: relative; /* Necessary for absolute positioning of child */
+}
+
+/* The actual dropdown menu (hidden by default) */
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Positions it directly below the parent */
+  left: 0;
+  background: #ffffff;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 10px 0;
+  display: block;
+
+  /* Hide properties */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 1001;
+}
+
+/* Individual links inside the dropdown */
+.dropdown-menu li {
+  display: block; /* Stack links vertically */
+  width: 100%;
+}
+
+.dropdown-menu a {
+  padding: 10px 20px;
+  display: block;
+  color: #333 !important;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Hover effect for dropdown links */
+.dropdown-menu a:hover {
+  background-color: #f1f2f6;
+  color: #ff4757 !important;
+}
+
+/* Show the menu on hover */
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Optional: Small arrow styling */
+.arrow {
+  font-size: 12px;
+  margin-left: 4px;
+  transition: 0.3s;
+}
+
+.dropdown:hover .arrow {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+
+/* Container for the search area */
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 380px; /* Optimal desktop width */
+  margin: 0 15px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #f8fafc; /* Very light slate */
+  border: 1.5px solid #e2e8f0; /* Soft border */
+  border-radius: 12px; /* Modern rounded corners */
+  padding: 4px 12px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 1. Pro Focus State: Slight glow and border color change */
+.search-input-wrapper:focus-within {
+  background: #ffffff;
+  border-color: #4164cb; /* Matches your brand red */
+  box-shadow: 0 0 0 4px rgba(255, 71, 87, 0.08); /* Soft "outer ring" */
+}
+
+/* 2. Icon Styling */
+.search-icon-fixed {
+  color: #94a3b8; /* Muted icon color */
+  margin-right: 10px;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.search-input-wrapper:focus-within .search-icon-fixed {
+  color: #445ddd; /* Icon lights up on focus */
+}
+
+/* 3. The Input Field */
+.search-input-wrapper input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1e293b; /* Dark slate for readability */
+}
+
+.search-input-wrapper input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* 4. The Clear (X) Button */
+.clear-search {
+  background: #e2e8f0;
+  border: none;
+  color: #64748b;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 8px;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+
+.clear-search:hover {
+  background: #cbd5e1;
+  color: #334155;
+  transform: scale(1.1);
+}
+
+.clear-search lucide-icon {
+  display: flex;
+}
+
+/* Container for alignment */
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* User name label style */
+.user-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155; /* Slate 700 */
+  background: #f1f5f9; /* Slate 100 */
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* THE LOGOUT BUTTON */
+.logout-btn {
+  all: unset; /* Reset default button styles */
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ef4444; /* Modern Red */
+  background: #fef2f2; /* Very light red */
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid #fee2e2;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+/* Profile Icon Button Styling */
+.profile-btn {
+  display: flex;
+  color: #64748b;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.profile-btn:hover,
+.profile-btn.active {
+  color: #1e293b;
+}
+
+.user-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 4px 12px;
+  border-radius: 20px;
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Handles long names gracefully */
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 50%; /* Perfect circle */
+  color: #64748b;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.profile-btn:hover {
+  border-color: #ff4757; /* Your brand red */
+  color: #ff4757;
+  background: #fff1f2;
+  transform: translateY(-2px);
+}
+
+/* Style for when the user is actually on the profile page */
+.profile-btn.active {
+  background: #ff4757;
+  border-color: #ff4757;
+  color: #ffffff;
+}

@@ -1,0 +1,53 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Create Account<span>.</span></h2>
+            <p>Join SV20 SHOP today and start shopping</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-wrapper"
+                    [class.error]="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+                    <lucide-icon [img]="userIcon" size="18" class="field-icon"></lucide-icon>
+                    <input type="text" formControlName="username" placeholder="Enter your name">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <div class="input-wrapper"
+                    [class.error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                    <lucide-icon [img]="mailIcon" size="18" class="field-icon"></lucide-icon>
+                    <input type="email" formControlName="email" placeholder="name@example.com">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper"
+                    [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                    <lucide-icon [img]="lockIcon" size="18" class="field-icon"></lucide-icon>
+                    <input [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+                        placeholder="Min. 6 characters">
+                    <button type="button" class="toggle-btn" (click)="togglePassword()">
+                        <lucide-icon [img]="showPassword() ? eyeOffIcon : eyeIcon" size="18"></lucide-icon>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" [disabled]="registerForm.invalid || isLoading()">
+                @if (isLoading()) {
+                <span class="loader"></span>
+                } @else {
+                Create Account
+                }
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a routerLink="/login">Log In</a></p>
+        </div>
+    </div>
+</div>

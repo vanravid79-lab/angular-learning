@@ -1,0 +1,49 @@
+<div class="product-container">
+    <div class="product-grid">
+        @for (item of filteredProducts(); track item.id) {
+        <div class="product-card">
+            <div class="image-box">
+                <img class="product-img" [src]="item.image" [alt]="item.name">
+            </div>
+
+            <div class="rating-row">
+                <div class="stars">
+                    @for (star of [1,2,3,4,5]; track star) {
+                    <lucide-icon [img]="starIcon" size="16" class="star" [class.active]="star <= item.rating">
+                    </lucide-icon>
+                    }
+                </div>
+                <span class="rating-value">{{ item.rating }}</span>
+            </div>
+
+            <h3 class="product-name">{{ item.name }}</h3>
+
+            <div class="product-sizes">
+                <span class="size-label">Available Sizes</span>
+                <div class="size-options">
+                    @for (size of item.sizes; track size) {
+                    <button type="button" class="size-chip" [class.active]="item.selectedSize === size"
+                        (click)="selectSize(item, size, $event)">
+                        {{ size }}
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <span class="price-text">{{ item.price | currency }}</span>
+                <button class="buy-btn" (click)="addToCart(item, $event)">
+                    <lucide-icon [img]="cartIcon" size="16"></lucide-icon>
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        } @empty {
+        <div class="empty-state">
+            <lucide-icon [img]="starIcon" size="48" style="opacity: 0.2; margin-bottom: 15px;"></lucide-icon>
+            <h3>No products found</h3>
+            <p>Try searching for something else or changing the category.</p>
+        </div>
+        }
+    </div>
+</div>

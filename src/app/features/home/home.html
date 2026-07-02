@@ -1,0 +1,62 @@
+<div class="container">
+
+    <div class="mainImg">
+        <img src="/kny.jpg">
+    </div>
+
+
+    @if (isLoading()) {
+    <div class="loader-container">
+        <div class="spinner"></div>
+    </div>
+    } @else {
+    <div class="product-grid">
+        @for (product of filteredProducts(); track product.id; let i = $index) {
+        <div class="product-card" [routerLink]="['/product', product.id]" [style.animation-delay]="i * 0.05 + 's'">
+
+            <div class="image-box">
+                <img [src]="product.thumbnail" [alt]="product.title" class="product-img" (error)="onImageError($event)">
+            </div>
+
+            <div class="card-content">
+                <div class="rating-row">
+                    <div class="stars">
+                        @for (s of [1,2,3,4,5]; track $index) {
+                        <svg class="star" [class.active]="$index < product.rating" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <path
+                                d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z" />
+                        </svg>
+                        }
+                    </div>
+                    <span class="rating-value">{{ product.rating }} out of 5</span>
+                </div>
+
+                <h5 class="product-name">{{ product.title }}</h5>
+
+                <div class="card-footer">
+                    <span class="price-text">{{ product.price | currency:'USD':'symbol':'1.0-0' }}</span>
+                    <button class="buy-btn" (click)="addToCart(product, $event)">
+                        <svg class="cart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                        Add to cart
+                    </button>
+                </div>
+            </div>
+        </div>
+        } @empty {
+        <div class="no-results">
+            <div class="no-results-content">
+                <span>🔍</span>
+                <h3>No products found</h3>
+                <p>We couldn't find anything matching "{{ searchService.query() }}"</p>
+                <button (click)="searchService.clear()" class="btn-reset">See all products</button>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>

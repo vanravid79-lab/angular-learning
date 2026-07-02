@@ -1,0 +1,135 @@
+/* 1. Main Container */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: sans-serif;
+  color: #333;
+}
+
+/* 2. Grid Setup */
+.product-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Two equal columns */
+  gap: 3rem;
+  align-items: start;
+}
+
+/* 3. Image Section (First Div) */
+.product-details-grid > div:first-child {
+  background-color: #fcfcfc;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-details-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* 4. Back Button (Simple Text Link Style) */
+.back-btn {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+
+.back-btn:hover {
+  color: #000;
+}
+
+/* 5. Price Section */
+.price-section {
+  grid-column: 2;
+  margin-top: -24rem;
+}
+
+.new-price,
+.regular-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.old-price {
+  font-size: 1rem;
+  color: #999;
+  text-decoration: line-through;
+  margin-right: 8px;
+}
+
+/* 6. Add to Cart Button (The "Pro" Touch) */
+.cart-btn {
+  grid-column: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #000; /* Solid black is very "simple-pro" */
+  color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 500;
+  margin-top: -10rem;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.1s;
+}
+
+.cart-btn:hover {
+  opacity: 0.85;
+}
+
+.cart-btn:active {
+  transform: scale(0.98); /* Subtle click feel */
+}
+
+/* 7. Loading Spinner */
+.loader-container {
+  text-align: center;
+  padding: 4rem;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #eee;
+  border-top: 2px solid #000;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .product-details-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .back-btn,
+  .price-section,
+  .cart-btn {
+    grid-column: 1;
+  }
+}

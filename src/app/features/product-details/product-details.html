@@ -1,0 +1,47 @@
+<div class="container">
+    @if (isLoading()) {
+    <div class="loader-container">
+        <div class="spinner"></div>
+        <p>Loading product details...</p>
+    </div>
+    }
+
+    @else if (product(); as item) {
+
+
+    <button routerLink="/" class="back-btn">
+        <lucide-icon [img]="backIcon" size="18"></lucide-icon>
+        Back to Collection
+    </button>
+
+    <div class="product-details-grid">
+
+        <div>
+            <img [src]="item.thumbnail" [alt]="item.title">
+        </div>
+
+
+        <div>
+            <p>{{item.description}}</p>
+        </div>
+
+        <div class="price-section">
+
+            @if (item.discountPercentage && item.discountPercentage > 0) {
+
+            <span class="old-price">{{ item.price | currency }}</span>
+            <span class="new-price">{{ discountedPrice() | currency }}</span>
+            } @else {
+            <span class="regular-price">{{ item.price | currency }}</span>
+            }
+        </div>
+
+        <button class="cart-btn" (click)="addToCart(item, $event)">
+            <lucide-icon [img]="cartIcon" size="18"></lucide-icon>
+            Add to Cart
+        </button>
+    </div>
+    } @else {
+    <p class="error">Product not found.</p>
+    }
+</div>

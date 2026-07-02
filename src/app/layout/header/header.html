@@ -1,0 +1,76 @@
+<header class="main-header">
+    <div class="container">
+        <div class="logo">
+            <a routerLink="/home">SV20 SHOP<span>.</span></a>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+                </li>
+                <li class="dropdown">
+                    <a routerLink="/products" routerLinkActive="active">
+                        Products <span class="arrow">▾</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a routerLink="/products/sports">Sports</a></li>
+                        <li><a routerLink="/products/fashion">Fashion</a></li>
+                        <li><a routerLink="/products/food">Food</a></li>
+                    </ul>
+                </li>
+                <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+                <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+
+            <div class="search-box">
+
+                <div class="search-input-wrapper">
+                    <lucide-icon [img]="searchIcon" size="18" class="search-icon-fixed"></lucide-icon>
+
+                    <input type="text" placeholder="Search products..." (input)="onSearch($event)"
+                        [value]="searchService.query()">
+
+                    @if (searchService.query()) {
+                    <button class="clear-search" (click)="searchService.clear()">
+                        <lucide-icon [img]="xIcon" size="14"></lucide-icon>
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <div class="icons">
+                @if (!userName()) {
+                <a routerLink="/login" class="icon-btn login" title="Login">
+                    <span class="login-icon">🔑</span> <span>Login</span>
+                </a>
+                }
+
+                <div class="profile-section">
+                    @if (userName()) {
+                    <span class="user-label">{{ userName() }}</span>
+
+                    <button (click)="logout()" class="logout-btn" title="Logout">
+                        Logout
+                    </button>
+                    }
+
+                    <a routerLink="/profile" class="profile-btn" routerLinkActive="active" title="View Profile">
+                        <lucide-icon [img]="userIcon" size="20"></lucide-icon>
+                    </a>
+                </div>
+
+                <a routerLink="/cart" class="icon-btn cart" title="Cart">
+                    🛒
+                    @if (cartService.itemCount() > 0) {
+                    <span class="badge">
+                        {{ cartService.itemCount() }}
+                    </span>
+                    }
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

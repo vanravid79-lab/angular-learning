@@ -1,0 +1,381 @@
+:root {
+  /* High-End Design System */
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent: #f59e0b;
+  --bg-app: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  /* Elevation & Glassmorphism */
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+
+  /* Animation Timing */
+  --ease-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition: all 0.4s var(--ease-out);
+}
+
+/* 1. Define the Smooth Floating Animation */
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-25px); /* Gentle rise */
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* 2. Define a Smooth Glow for the Text */
+@keyframes goldPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow:
+      0 0 25px rgba(251, 191, 36, 0.6),
+      0 0 40px rgba(251, 191, 36, 0.3);
+    filter: brightness(1.2);
+  }
+}
+
+.mainImg {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 20px; /* Slightly smoother corners */
+  overflow: hidden;
+  margin-bottom: 40px;
+
+  /* BOX SHADOW: Softens the edges against the background */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+
+  /* ANIMATION: Increased to 6s for a slower, calmer float */
+  /* cubic-bezier creates a custom "slow-fast-slow" curve for realism */
+  animation: floating 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+
+  /* Performance boost for smooth animations */
+  will-change: transform;
+}
+
+.mainImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Subtle zoom effect to add depth */
+  transition: transform 1s ease-in-out;
+}
+
+.mainImg:hover img {
+  transform: scale(1.03);
+}
+
+/* Dark gradient overlay for readability */
+.mainImg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* The Animated Text */
+.mainImg::before {
+  content: 'HAPPY KHMER NEW YEAR \A Enjoy your shopping';
+  white-space: pre;
+  position: absolute;
+  top: 40%;
+  left: 8%;
+  color: #fbbf24;
+  font-size: clamp(1.5rem, 5vw, 3rem); /* Responsive font size */
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  z-index: 10;
+  line-height: 1.1;
+
+  /* Smooth text pulse */
+  animation: goldPulse 4s ease-in-out infinite;
+}
+.container {
+  background-color: var(--bg-app);
+  padding: 3rem 5%;
+  min-height: 100vh;
+}
+
+/* 1. GRID ENTRANCE ANIMATION */
+@keyframes revealGrid {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+  animation: revealGrid 0.8s var(--ease-out);
+}
+
+/* 2. PRODUCT CARD: Pro Look */
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.image-box {
+  width: 100%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ffffff 0%, #f1f5f9 100%);
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.product-img {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* 3. CONTENT & TYPOGRAPHY */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stars {
+  display: flex;
+  color: #e2e8f0;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  transition: color 0.3s ease;
+}
+
+.star.active {
+  color: var(--accent);
+}
+
+.rating-value {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.product-name {
+  color: var(--text-main);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+/* 4. CART BUTTON & ANIMATION */
+@keyframes cartSuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.85);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.price-text {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.04em;
+}
+
+.buy-btn {
+  background: var(--primary);
+  color: black;
+  border: none;
+  padding: 0.8rem 1.4rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.buy-btn:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+}
+
+.buy-btn:active {
+  animation: cartSuccess 0.4s var(--ease-out);
+}
+
+.cart-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* 5. LOADER & NO RESULTS */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #e2e8f0;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.no-results-content {
+  padding: 4rem;
+  text-align: center;
+  background: white;
+  border-radius: 2rem;
+  border: 2px dashed #e2e8f0;
+}
+
+.no-results span {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* --- High-End Entrance (Waterfall) --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card {
+  /* Your existing style logic */
+  animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- The Cart Button "Pop" Animation --- */
+@keyframes tactileClick {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.buy-btn {
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.buy-btn:active {
+  /* This gives the "Pro" physical feedback when clicked */
+  animation: tactileClick 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-icon {
+  /* Subtle shake effect on button hover */
+  transition: transform 0.3s var(--ease-out);
+}
+
+.buy-btn:hover .cart-icon {
+  transform: rotate(-10deg) scale(1.1);
+}

@@ -1,0 +1,111 @@
+:host {
+  --primary-accent: #10b981; /* Fresh green for e-commerce/growth */
+  --dark-text: #0f172a;
+  --light-gray: #f1f5f9;
+  --white: #ffffff;
+  --sub-text: #475569;
+}
+
+.about-container {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--dark-text);
+  background-color: #fafafa;
+  line-height: 1.6;
+}
+
+/* Hero Section */
+.about-hero {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)),
+    url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  padding: 6rem 1.5rem;
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.75rem;
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+
+.hero-content p {
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* Overlapping Info Card */
+.about-content {
+  max-width: 1200px;
+  margin: -3rem auto 0;
+  padding: 0 1.5rem 5rem;
+}
+
+.info-card {
+  background: var(--white);
+  padding: 3.5rem;
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.info-card h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Value Grid */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.value-item {
+  background: var(--white);
+  padding: 2.5rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #edf2f7;
+  transition: all 0.3s ease;
+}
+
+.value-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.value-item .icon {
+  font-size: 3rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Shop Button */
+.about-footer {
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background-color: var(--white);
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-shop {
+  background-color: var(--dark-text);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 2rem;
+  transition: background-color 0.2s;
+}
+
+.btn-shop:hover {
+  background-color: var(--primary-accent);
+}
